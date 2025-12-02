@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HealthyFood CA - Pemesanan Makanan Sehat</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+        color: #333;
+        font-size: 14px;
+      }
+
+      header {
+        background-color: #4caf50;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      header .logo {
+        max-width: 300px;
+        height: auto;
+        margin-bottom: 10px;
+      }
+
+      /* Tombol WhatsApp */
+      .whatsapp-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        cursor: pointer;
+        display: inline-block;
+        transition: transform 0.3s;
+      }
+
+      .whatsapp-btn:hover {
+        transform: scale(1.1);
+      }
+
+      /* Tombol Instagram – sebelah kiri WhatsApp */
+      .instagram-btn {
+        position: absolute;
+        top: 20px;
+        right: 70px;
+        cursor: pointer;
+        display: inline-block;
+        transition: transform 0.3s;
+      }
+
+      .instagram-btn:hover {
+        transform: scale(1.1);
+      }
+
+      nav {
+        background-color: #333;
+        padding: 10px;
+        text-align: center;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+        display: inline-block;
+        font-size: 14px;
+      }
+
+      nav a:hover {
+        background-color: #4caf50;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 20px;
+      }
+
+      /* MENU GRID */
+      .menu-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: 20px;
+        padding-bottom: 10px;
+        scroll-behavior: smooth;
+      }
+
+      .menu-grid::-webkit-scrollbar {
+        height: 8px;
+      }
+
+      .menu-grid::-webkit-scrollbar-thumb {
+        background-color: #4caf50;
+        border-radius: 4px;
+      }
+
+      .menu-card {
+        min-width: 300px;
+        flex-shrink: 0;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        text-align: center;
+        padding: 15px;
+      }
+
+      .menu-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .menu-card .details {
+        text-align: left;
+        margin-top: 10px;
+      }
+
+      /* BUTTON */
+      button,
+      #order-form button,
+      #cart button,
+      #history button {
+        background: linear-gradient(135deg, #4caf50 0%, #80c342 100%);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        cursor: pointer;
+        margin: 10px 0;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background 0.3s ease;
+        box-shadow: 0 4px 6px rgba(64, 151, 37, 0.4);
+        width: 80%;
+      }
+
+      button:hover,
+      #order-form button:hover,
+      #cart button:hover,
+      #history button:hover {
+        background: linear-gradient(135deg, #408000 0%, #a4de02 100%);
+        box-shadow: 0 6px 8px rgba(64, 151, 37, 0.7);
+      }
+
+      #cart,
+      #history,
+      form,
+      .about,
+      .testimonials {
+        background-color: white;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      #cart-items,
+      #history-items {
+        list-style: none;
+        padding: 0;
+      }
+
+      #cart-items li,
+      #history-items li {
+        margin: 10px 0;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+      }
+
+      footer {
+        background-color: #333;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 20px;
+      }
+
+      /* RESPONSIVE */
+      @media screen and (max-width: 768px) {
+        header .logo {
+          max-width: 200px;
+        }
+
+        .instagram-btn {
+          right: 65px;
+        }
+
+        .container {
+          padding: 10px;
+          width: 95%;
+        }
+
+        .menu-card {
+          min-width: 260px;
+          padding: 10px;
+        }
+
+        nav a {
+          margin: 0 8px;
+          padding: 8px 12px;
+          font-size: 16px;
+        }
+
+        input,
+        textarea {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <img src="logo.jpg" alt="Logo HealthyFood CA" class="logo" />
+
+      <!-- Tombol Instagram -->
+      <a
+        href="https://www.instagram.com/healthyfoodca"
+        class="instagram-btn"
+        target="_blank"
+        aria-label="Kunjungi Instagram"
+        title="Instagram HealthyFood CA"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="40"
+          height="40"
+          fill="#E4405F"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 2a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-.75a1.25 1.25 0 11-.001 2.501A1.25 1.25 0 0116.5 8.25z"
+          />
+        </svg>
+      </a>
+
+      <!-- Tombol WhatsApp -->
+      <a
+        href="https://wa.me/6283119718778"
+        class="whatsapp-btn"
+        target="_blank"
+        aria-label="Hubungi via WhatsApp"
+        title="Hubungi via WhatsApp"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="#25D366"
+        >
+          <path
+            d="M20.52 3.48a11.85 11.85 0 00-16.74 16.74l-2.04 5.7 5.9-1.55a11.85 11.85 0 0012.88-20.9zm-8.39 15.03a8.73 8.73 0 01-4.7-1.44l-.34-.19-2.78.73.74-2.74-.22-.36a8.74 8.74 0 0112.37-11.9 8.73 8.73 0 016.6 8.21 8.71 8.71 0 01-8.67 8.45z"
+          />
+        </svg>
+      </a>
+
+      <h1>HealthyFood CA</h1>
+      <p>Pesan Makanan Sehat Berkualitas Tinggi</p>
+    </header>
+
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#about">Tentang Kami</a>
+      <a href="#cart">Keranjang</a>
+      <a href="#order">Pesan</a>
+      <a href="#history">Riwayat Pesanan</a>
+    </nav>
+
+    <!-- ================= MENU ================= -->
+    <div class="container" id="menu">
+      <h2>Menu Makanan Sehat</h2>
+      <p>
+        Kami menyediakan berbagai pilihan makanan sehat dari bahan organik segar
+        setiap hari.
+      </p>
+
+      <div class="menu-grid">
+        <!-- Card 1 -->
+        <div class="menu-card">
+          <img src="saladbuah.jpg" alt="Salad Hijau" />
+          <h3>Salad Hijau Organik</h3>
+          <div class="details">
+            <p><strong>Harga:</strong> Rp 50.000</p>
+            <p>
+              <strong>Deskripsi:</strong> Salad segar dengan campuran selada,
+              tomat, mentimun, dan olive oil.
+            </p>
+            <p><strong>Nutrisi:</strong> Rendah kalori, tinggi serat.</p>
+          </div>
+          <button onclick="addToCart('Salad Hijau Organik', 50000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="menu-card">
+          <img src="berry.jpg" alt="Smoothie Bowl" />
+          <h3>Smoothie Bowl Berry</h3>
+          <div class="details">
+            <p><strong>Harga:</strong> Rp 40.000</p>
+            <p>
+              <strong>Deskripsi:</strong> Smoothie berry dengan yogurt dan chia
+              seeds.
+            </p>
+            <p><strong>Nutrisi:</strong> Tinggi protein & omega-3.</p>
+          </div>
+          <button onclick="addToCart('Smoothie Bowl Berry', 40000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="menu-card">
+          <img src="q.jpg" alt="Quinoa Bowl" />
+          <h3>Bowl Quinoa Protein</h3>
+          <div class="details">
+            <p><strong>Harga:</strong> Rp 60.000</p>
+            <p><strong>Deskripsi:</strong> Quinoa, ayam panggang, brokoli.</p>
+            <p><strong>Nutrisi:</strong> Tinggi protein.</p>
+          </div>
+          <button onclick="addToCart('Bowl Quinoa Protein', 60000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="menu-card">
+          <img src="avocado.jpg" alt="Avocado Toast" />
+          <h3>Avocado Toast dengan Telur</h3>
+          <div class="details">
+            <p><strong>Harga:</strong> Rp 45.000</p>
+            <p><strong>Deskripsi:</strong> Roti gandum, alpukat, telur.</p>
+            <p><strong>Nutrisi:</strong> Lemak sehat & vitamin E.</p>
+          </div>
+          <button onclick="addToCart('Avocado Toast dengan Telur', 45000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="menu-card">
+          <img src="stir.jpg" alt="Veggie Stir Fry" />
+          <h3>Stir Fry Sayuran</h3>
+          <div class="details">
+            <p><strong>Harga:</strong> Rp 55.000</p>
+            <p><strong>Deskripsi:</strong> Tumis sayuran campur & tofu.</p>
+            <p><strong>Nutrisi:</strong> Rendah kalori.</p>
+          </div>
+          <button onclick="addToCart('Stir Fry Sayuran', 55000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="menu-card">
+          <img src="green.jpg" alt="Green Juice" />
+          <h3>Green Juice Detox</h3>
+          <div class="details">
+            <p><strong>Harga:</strong> Rp 35.000</p>
+            <p><strong>Deskripsi:</strong> Bayam, kale, lemon, jahe.</p>
+            <p><strong>Nutrisi:</strong> Vitamin C & klorofil.</p>
+          </div>
+          <button onclick="addToCart('Green Juice Detox', 35000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <div class="container about" id="about">
+      <h2>Tentang Kami</h2>
+      <p>
+        HealthyFood CA berkomitmen menyediakan makanan sehat dan bergizi bagi
+        masyarakat Indonesia.
+      </p>
+      <p><strong>Visi:</strong> Membantu masyarakat hidup lebih sehat.</p>
+      <p>
+        <strong>Misi:</strong> Menyediakan pilihan makanan bergizi setiap hari.
+      </p>
+    </div>
+
+    <!-- ================= TESTIMONI ================= -->
+    <div class="container testimonials">
+      <h2>Testimoni Pelanggan</h2>
+      <ul>
+        <li>
+          "Makanan sehatnya enak banget! Sudah pesan beberapa kali." - Ani,
+          Jakarta
+        </li>
+        <li>"Fresh dan cepat! Recommended!" - Budi, Bandung</li>
+        <li>"Bantu banget buat diet saya." - Cici, Surabaya</li>
+      </ul>
+    </div>
+
+    <!-- ================= CART ================= -->
+    <div class="container" id="cart">
+      <h2>Keranjang Pesanan</h2>
+      <ul id="cart-items"></ul>
+      <p>Total: Rp <span id="total">0</span></p>
+      <button onclick="clearCart()">Kosongkan Keranjang</button>
+    </div>
+
+    <!-- ================= ORDER FORM ================= -->
+    <div class="container" id="order">
+      <h2>Form Pemesanan</h2>
+      <form id="order-form">
+        <input type="text" id="name" placeholder="Nama Lengkap" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="tel" id="phone" placeholder="Nomor Telepon" required />
+        <textarea
+          id="address"
+          placeholder="Alamat Pengiriman Lengkap"
+          required
+        ></textarea>
+        <textarea
+          id="notes"
+          placeholder="Catatan Tambahan (Opsional)"
+        ></textarea>
+        <button type="submit">Pesan Sekarang</button>
+      </form>
+    </div>
+
+    <!-- ================= HISTORY ================= -->
+    <div class="container" id="history">
+      <h2>Riwayat Pesanan</h2>
+      <ul id="history-items"></ul>
+      <button onclick="clearHistory()">Hapus Riwayat</button>
+    </div>
+
+    <footer>
+      <p>&copy; 2023 HealthyFood CA. Semua hak dilindungi.</p>
+      <p>
+        Hubungi Kami via WhatsApp:
+        <a href="https://wa.me/6283119718778" style="color: #25d366"
+          >+62 831-1971-8778</a
+        >
+      </p>
+    </footer>
+
+    <script>
+      // Smooth scrolling
+      document.querySelectorAll("nav a").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href").substring(1);
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let history = JSON.parse(localStorage.getItem("history")) || [];
+      let total = 0;
+
+      function updateCart() {
+        const cartItems = document.getElementById("cart-items");
+        cartItems.innerHTML = "";
+        total = 0;
+
+        cart.forEach((item, index) => {
+          const li = document.createElement("li");
+          li.innerHTML = `${item.item} - Rp ${item.price}`;
+
+          const removeBtn = document.createElement("button");
+          removeBtn.textContent = "Hapus";
+          removeBtn.onclick = () => removeFromCart(index);
+
+          li.appendChild(removeBtn);
+          cartItems.appendChild(li);
+
+          total += item.price;
+        });
+
+        document.getElementById("total").textContent = total;
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+
+      function addToCart(item, price) {
+        cart.push({ item, price });
+        updateCart();
+      }
+
+      function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCart();
+      }
+
+      function clearCart() {
+        cart = [];
+        updateCart();
+      }
+
+      function updateHistory() {
+        const historyItems = document.getElementById("history-items");
+        historyItems.innerHTML = "";
+
+        history.forEach((order) => {
+          const li = document.createElement("li");
+          li.innerHTML = `
+                <strong>Pesanan ${order.id}:</strong><br>
+                Nama: ${order.name}<br>
+                Email: ${order.email}<br>
+                Telepon: ${order.phone}<br>
+                Alamat: ${order.address}<br>
+                Catatan: ${order.notes}<br>
+                Item: ${order.items.join(", ")}<br>
+                Total: Rp ${order.total}<br>
+                Tanggal: ${order.date}
+            `;
+          historyItems.appendChild(li);
+        });
+
+        localStorage.setItem("history", JSON.stringify(history));
+      }
+
+      function clearHistory() {
+        history = [];
+        updateHistory();
+      }
+
+      document
+        .getElementById("order-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          if (cart.length === 0) {
+            alert("Keranjang kosong! Tambahkan item terlebih dahulu.");
+            return;
+          }
+
+          const order = {
+            id: Date.now(),
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            address: document.getElementById("address").value,
+            notes: document.getElementById("notes").value,
+            items: cart.map((item) => item.item),
+            total,
+            date: new Date().toLocaleString(),
+          };
+
+          history.push(order);
+          updateHistory();
+
+          alert(`Pesanan berhasil!
+ID Pesanan: ${order.id}
+Total: Rp ${total}
+Kami akan menghubungi Anda via WhatsApp.`);
+
+          clearCart();
+          document.getElementById("order-form").reset();
+        });
+
+      updateCart();
+      updateHistory();
+    </script>
+  </body>
+</html>
